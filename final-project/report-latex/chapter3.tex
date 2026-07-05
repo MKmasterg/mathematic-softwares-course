@@ -1,0 +1,104 @@
+\chapter{خودکارسازی و تحلیل کارایی الگوریتم‌ها}
+
+در این فصل فایل اکسلی که زمان اجرای سه الگوریتم مختلف را به‌ازای داده‌های ورودی با اندازه‌ی $100$ تا $600$ کیلوبایت نشان می‌دهد، به‌صورت کاملاً خودکار پردازش می‌شود.
+
+\section{خواندن پویای داده (بخش الف)}
+طبق صورت مسئله، هیچ داده‌ای نباید به‌صورت دستی در کد وارد شود؛ کد باید بتواند هر ستون و هر سطر را دقیق بخواند. برای این منظور فایل با \lr{pandas.read\_excel} خوانده می‌شود و یک تابع تشخیص ستون، به‌طور خودکار ستون اندازه‌ی داده را از ستون‌های الگوریتم‌ها جدا می‌کند (ستونی که کمترین مقادیر عددی محض را دارد، به‌عنوان ستون اندازه شناخته می‌شود). بخش اصلی کد:
+
+\begin{latin}
+\begin{lstlisting}
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+EXCEL_PATH = 'project3.xlsx'   # path to the attached Excel file
+
+def read_and_prepare(path=EXCEL_PATH):
+    df = pd.read_excel(path, sheet_name=0)
+    size_col, alg_cols = detect_columns(df)      # dynamic, no hardcoding
+    df = df.rename(columns={size_col: 'Size'})
+    df['Size_KB'] = df['Size'].apply(normalize_size)
+    for c in alg_cols:
+        df[c] = pd.to_numeric(df[c], errors='coerce')
+    return df, alg_cols
+
+# bar / line / box charts drawn dynamically from detected columns
+\end{lstlisting}
+\end{latin}
+
+سه نمودار میله‌ای، خطی و جعبه‌ای بر پایه‌ی ستون‌های شناسایی‌شده رسم می‌شوند. شکل‌های \ref{fig:before-bar}، \ref{fig:before-line} و \ref{fig:before-box} این نمودارها را برای داده‌ی اولیه (پیش از افزودن سطر جدید) نشان می‌دهند.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{before_bar_chart.png}
+\caption{نمودار میله‌ای زمان اجرای سه الگوریتم به‌ازای اندازه‌های مختلف (پیش از افزودن داده)}
+\label{fig:before-bar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{before_line_chart.png}
+\caption{نمودار خطی روند کارایی الگوریتم‌ها با افزایش اندازه‌ی داده (پیش از افزودن داده)}
+\label{fig:before-line}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.7\textwidth]{before_box_plot.png}
+\caption{نمودار جعبه‌ای توزیع زمان اجرای هر الگوریتم (پیش از افزودن داده)}
+\label{fig:before-box}
+\end{figure}
+
+\section{افزودن خودکار داده‌ی جدید (بخش ب)}
+سطر جدید زیر باید بدون هیچ تغییری در کد رسم نمودارها، به داده‌ها افزوده شود و نمودارها با اجرای مجدد به‌طور خودکار به‌روزرسانی شوند:
+
+\begin{table}[H]
+\centering
+\caption{داده‌ی جدید افزوده‌شده}
+\begin{tabular}{lccc}
+\toprule
+\lr{Data size} & \lr{Alg.1} & \lr{Alg.2} & \lr{Alg.3} \\
+\midrule
+\lr{700KB} & $80$ & $320$ & $700$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+این کار به‌صورت برنامه‌نویسی‌شده انجام شد: کد ابتدا از فایل اصلی نسخه‌ی پشتیبان می‌گیرد، سپس سطر جدید را با هم‌ترازی صحیح با ستون‌های موجود (با استفاده از همان تابع تشخیص ستون) اضافه و فایل را ذخیره می‌کند. پس از اجرای مجدد، نمودارها به‌طور خودکار بازه و مقیاس خود را گسترش داده و نقطه‌ی $700KB$ را در بر می‌گیرند. شکل‌های \ref{fig:after-bar}، \ref{fig:after-line} و \ref{fig:after-box} نمودارهای به‌روزرسانی‌شده‌اند.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{after_bar_chart.png}
+\caption{نمودار میله‌ای پس از افزودن داده‌ی $700KB$}
+\label{fig:after-bar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{after_line_chart.png}
+\caption{نمودار خطی پس از افزودن داده‌ی $700KB$}
+\label{fig:after-line}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.7\textwidth]{after_box_plot.png}
+\caption{نمودار جعبه‌ای پس از افزودن داده‌ی $700KB$}
+\label{fig:after-box}
+\end{figure}
+
+\section{محاسبه‌ی آماری: میانگین الگوریتم دوم (بخش ج)}
+برای این بخش، داده‌ها به اندازه‌های $100$ تا $600$ کیلوبایت محدود شده و میانگین ستون \lr{Alg.2} محاسبه می‌شود:
+\begin{align}
+\bar{t}_{\mathrm{Alg.2}} = \frac{200+220+240+260+280+300}{6} = \frac{1500}{6} = 250.
+\end{align}
+خروجی کد نیز همین مقدار را تأیید می‌کند: \lr{\texttt{Mean of Alg.2 for sizes 100KB-600KB: 250.0}}.
+
+\section{تحلیل کارایی الگوریتم‌ها}
+از نمودارها سه روند روشن دیده می‌شود:
+\begin{itemize}
+\item \textbf{الگوریتم ۱} کندترین رشد را دارد: زمان اجرای آن از $50$ در $100KB$ تنها به $80$ در $700KB$ می‌رسد. این رشد بسیار ملایم نشان می‌دهد \lr{Alg.1} با افزایش اندازه‌ی داده تقریباً ثابت می‌ماند و \textbf{بهترین مقیاس‌پذیری} را دارد؛ یعنی برای داده‌های بزرگ مناسب‌ترین گزینه است.
+\item \textbf{الگوریتم ۲} رشد خطی متوسطی دارد (از $200$ تا $320$) و رفتار آن قابل پیش‌بینی اما حساس‌تر از \lr{Alg.1} به اندازه‌ی داده است.
+\item \textbf{الگوریتم ۳} تندترین رشد را دارد و زمان اجرای آن تقریباً برابر اندازه‌ی داده است (از $100$ در $100KB$ تا $700$ در $700KB$). این رفتار خطی با شیب بزرگ نشان می‌دهد \lr{Alg.3} \textbf{بدترین مقیاس‌پذیری} را دارد و هزینه‌ی آن با رشد داده به‌سرعت بالا می‌رود.
+\end{itemize}
+نمودار جعبه‌ای نیز همین نتیجه را تأیید می‌کند: پراکندگی (بازه‌ی بین چارکی) \lr{Alg.3} بسیار بزرگ است، در حالی که \lr{Alg.1} فشرده و کم‌واریانس است. جمع‌بندی آنکه برای حجم‌های بزرگ داده \lr{Alg.1} برتری روشنی دارد و \lr{Alg.3} تنها برای داده‌های کوچک قابل‌قبول است.

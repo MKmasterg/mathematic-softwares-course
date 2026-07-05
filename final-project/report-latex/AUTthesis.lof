@@ -1,0 +1,14 @@
+\hspace *{.5cm}شکل\hfill صفحه \par 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2-1}{\ignorespaces مقایسه‌ی درون‌یابی \lr {Lagrange} و اسپلاین مکعبی روی نقاط داده}}{6}{figure.2.1}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3-1}{\ignorespaces نمودار میله‌ای زمان اجرای سه الگوریتم به‌ازای اندازه‌های مختلف (پیش از افزودن داده)}}{9}{figure.3.1}%
+\contentsline {figure}{\numberline {3-2}{\ignorespaces نمودار خطی روند کارایی الگوریتم‌ها با افزایش اندازه‌ی داده (پیش از افزودن داده)}}{9}{figure.3.2}%
+\contentsline {figure}{\numberline {3-3}{\ignorespaces نمودار جعبه‌ای توزیع زمان اجرای هر الگوریتم (پیش از افزودن داده)}}{10}{figure.3.3}%
+\contentsline {figure}{\numberline {3-4}{\ignorespaces نمودار میله‌ای پس از افزودن داده‌ی $700KB$}}{11}{figure.3.4}%
+\contentsline {figure}{\numberline {3-5}{\ignorespaces نمودار خطی پس از افزودن داده‌ی $700KB$}}{11}{figure.3.5}%
+\contentsline {figure}{\numberline {3-6}{\ignorespaces نمودار جعبه‌ای پس از افزودن داده‌ی $700KB$}}{12}{figure.3.6}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsfinish 

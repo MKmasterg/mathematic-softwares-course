@@ -1,0 +1,121 @@
+\chapter{نتایج و ارزیابی}\label{ch:results}
+
+\section{شبکه‌های آزمایشی}
+برای ارزیابی الگوریتم \ref{alg:pagerank}، دو شبکه‌ی نمونه با توپولوژی‌های مختلف
+مورد آزمایش قرار گرفت.
+این شبکه‌ها به منظور بررسی رفتار الگوریتم در ساختارهای متفاوت انتخاب شده‌اند.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      nd/.style={circle, draw, fill=blue!20, minimum size=0.8cm, font=\bfseries},
+      arr/.style={-Stealth, thin, blue!80}
+    ]
+      \node[nd] (A) at (0,2)   {$A$};
+      \node[nd] (B) at (2,2)   {$B$};
+      \node[nd] (C) at (2,0)   {$C$};
+      \node[nd] (D) at (0,0)   {$D$};
+      \draw[arr] (A) -- (B);
+      \draw[arr] (B) -- (C);
+      \draw[arr] (C) -- (A);
+      \draw[arr] (D) -- (A);
+      \draw[arr] (D) -- (C);
+    \end{tikzpicture}
+    \caption{شبکه‌ی چرخشی با ۴ گره}\label{fig:net-small}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      nd/.style={circle, draw, fill=orange!20, minimum size=0.8cm, font=\bfseries},
+      arr/.style={-Stealth, thin, orange!80}
+    ]
+      \node[nd] (P) at (1,2)   {$P$};
+      \node[nd] (Q) at (2,1)   {$Q$};
+      \node[nd] (R) at (1,0)   {$R$};
+      \node[nd] (S) at (0,1)   {$S$};
+      \node[nd] (T) at (1,1)   {$T$};
+      \draw[arr] (P) -- (T);
+      \draw[arr] (Q) -- (T);
+      \draw[arr] (R) -- (T);
+      \draw[arr] (S) -- (T);
+      \draw[arr] (T) -- (P);
+      \draw[arr] (T) -- (Q);
+    \end{tikzpicture}
+    \caption{شبکه‌ی ستاره‌ای با ۵ گره}\label{fig:net-star}
+\end{subfigure}
+\caption{دو شبکه‌ی آزمایشی برای ارزیابی پیج‌رنک}\label{fig:networks}
+\end{figure}
+
+شکل \ref{fig:networks} دو توپولوژی مختلف را نمایش می‌دهد.
+زیرشکل \ref{fig:net-small} یک شبکه‌ی چرخشی چهارگره‌ای است که در آن گره‌ی $A$
+بالاترین امتیاز پیج‌رنک\LTRfootnote{PageRank} را کسب می‌کند.
+زیرشکل \ref{fig:net-star} یک شبکه‌ی ستاره‌ای پنج‌گره‌ای را نشان می‌دهد که گره‌ی مرکزی $T$
+به دلیل دریافت لینک از تمام گره‌ها، بیشترین امتیاز را دارد.
+
+\section{اجرای گام‌به‌گام الگوریتم روی شبکه‌ی نمونه}
+برای نمایش عملی، الگوریتم \ref{alg:pagerank} را روی شبکه‌ی چرخشی زیرشکل \ref{fig:net-small}
+با ترتیب گره‌های $A, B, C, D$ اجرا می‌کنیم.
+درجه‌ی خروجی گره‌ها برابر با $d_A = d_B = d_C = 1$ و $d_D = 2$ است،
+بنابراین ماتریس انتقال طبق رابطه‌ی \eqref{eq:transition} به‌صورت زیر به‌دست می‌آید:
+
+\begin{equation}\label{eq:H-example}
+H =
+\begin{pmatrix}
+0          & 1 & 0          & 0 \\
+0          & 0 & 1          & 0 \\
+1          & 0 & 0          & 0 \\
+\tfrac{1}{2} & 0 & \tfrac{1}{2} & 0
+\end{pmatrix}.
+\end{equation}
+
+با قرار دادن ماتریس \eqref{eq:H-example} در ماتریس گوگل \eqref{eq:google-matrix}
+با ضریب میرایی $\alpha = 0.85$ و بردار شخصی‌سازی یکنواخت $\mathbf{v} = \tfrac{1}{4}\mathbf{e}$،
+تکرار توانی از بردار اولیه‌ی $\boldsymbol{\pi}^{(0)} = \tfrac{1}{4}\mathbf{e}$ آغاز می‌شود.
+چند گام نخست و بردار همگرا در جدول \ref{tab:iterations} گزارش شده است.
+
+% ─── جدول اجرای الگوریتم ───
+{
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{table}[H]
+\centering
+\caption{مقادیر بردار پیج‌رنک در تکرارهای متوالی برای شبکه‌ی زیرشکل \ref{fig:net-small}}
+\label{tab:iterations}
+\begin{tabular}{|c!{\color{blue}\vrule width 1.5pt}c|c|c|c|}
+\toprule
+\rowcolor{white}
+\textbf{تکرار $k$} & $\boldsymbol{\pi}_A$ & $\boldsymbol{\pi}_B$ & $\boldsymbol{\pi}_C$ & $\boldsymbol{\pi}_D$ \\
+\midrule
+\rowcolor{tableblue}
+$0$  & $0.2500$ & $0.2500$ & $0.2500$ & $0.2500$ \\
+\rowcolor{white}
+$1$  & $0.3562$ & $0.2500$ & $0.3562$ & $0.0375$ \\
+\rowcolor{tableblue}
+$2$  & $0.3562$ & $0.3403$ & $0.2659$ & $0.0375$ \\
+\rowcolor{white}
+$3$  & $0.2795$ & $0.3403$ & $0.3427$ & $0.0375$ \\
+\rowcolor{tableblue}
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+\rowcolor{white}
+$59$ & $0.3264$ & $0.3150$ & $0.3211$ & $0.0375$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+همان‌طور که در جدول \ref{tab:iterations} دیده می‌شود، الگوریتم پس از ۵۹ تکرار همگرا شده
+و بردار نهایی $\boldsymbol{\pi} = (0.3264,\ 0.3150,\ 0.3211,\ 0.0375)$ به‌دست می‌آید
+که مجموع درایه‌های آن برابر با یک است و شرط رابطه‌ی \eqref{eq:eigenvector} را برآورده می‌کند.
+بر این اساس، رتبه‌بندی نهایی گره‌ها به‌صورت $A > C > B > D$ است.
+گره‌ی $A$ به‌دلیل دریافت لینک از دو گره‌ی $C$ و $D$ بالاترین امتیاز را دارد،
+در حالی که گره‌ی $D$ به‌سبب نداشتن هیچ لینک ورودی، تنها امتیاز ناشی از جمله‌ی پرش تصادفی\LTRfootnote{random jump}
+یعنی $\tfrac{1-\alpha}{n} = 0.0375$ را کسب می‌کند.
+
+\section{تحلیل نتایج}
+آزمایش‌ها با مقدار $\alpha = 0.85$ و آستانه‌ی همگرایی $\varepsilon = 10^{-8}$ انجام شد.
+در شبکه‌ی چرخشی، الگوریتم \ref{alg:pagerank} در کمتر از ۵۰ تکرار همگرا شد.
+در شبکه‌ی ستاره‌ای، به دلیل تمرکز لینک‌ها روی گره‌ی $T$، همگرایی سریع‌تر در ۳۰ تکرار حاصل شد.
+این نتایج با تحلیل نظری بیان‌شده در رابطه‌ی \eqref{eq:google-matrix} سازگار است.

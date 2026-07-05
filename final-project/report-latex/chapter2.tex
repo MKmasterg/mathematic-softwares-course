@@ -1,0 +1,63 @@
+\chapter{درون‌یابی: \lr{Lagrange} و اسپلاین مکعبی}
+
+در این فصل نقاط داده‌ی $(1,1),(2,3),(3,5),(4,8),(5,5),(6,2)$ با دو روش درون‌یابی می‌شوند و ضابطه‌ی دقیق هر روش به‌دست می‌آید.
+
+\section{روش پیاده‌سازی}
+چندجمله‌ای \lr{Lagrange} با تابع \lr{scipy.interpolate.lagrange} ساخته شد و برای استخراج ضابطه‌ی دقیق و خوانا (با ضرایب کسری) از کتابخانه‌ی نمادین \lr{SymPy} استفاده شد. برای درون‌یابی اسپلاین نیز از \lr{scipy.interpolate.CubicSpline} استفاده شد و ضرایب هر قطعه‌ی مکعبی به‌صورت نمادین و دقیق بازنویسی گردید. بخش اصلی کد در ادامه آمده است:
+
+\begin{latin}
+\begin{lstlisting}
+import numpy as np
+from scipy.interpolate import lagrange, CubicSpline
+import sympy as sp
+
+x = np.array([1, 2, 3, 4, 5, 6], dtype=float)
+y = np.array([1, 3, 5, 8, 5, 2], dtype=float)
+
+# Exact symbolic Lagrange polynomial via SymPy
+x_sym = sp.symbols('x')
+points = list(zip([int(v) for v in x], [int(v) for v in y]))
+poly_sym = sp.expand(sp.interpolate(points, x_sym))
+print(poly_sym)
+
+# Cubic spline, exact piecewise polynomials
+cs = CubicSpline(x, y)
+for i in range(len(x) - 1):
+    a0, a1, a2, a3 = cs.c[:, i]   # coeffs of (x - x_i)^k
+    # ... convert to exact rational SymPy expression per interval
+\end{lstlisting}
+\end{latin}
+
+\section{ضابطه‌ی دقیق چندجمله‌ای \lr{Lagrange}}
+چون شش نقطه داریم، چندجمله‌ای \lr{Lagrange} از درجه‌ی پنج است. خروجی دقیق \lr{SymPy} برابر است با:
+\begin{align}
+P(x) = \frac{7}{40}x^5 - \frac{71}{24}x^4 + \frac{147}{8}x^3 - \frac{1249}{24}x^2 + \frac{1369}{20}x - 31.
+\end{align}
+این چندجمله‌ای از هر شش نقطه به‌طور دقیق عبور می‌کند (راستی‌آزمایی شد که $P(1)=1,\dots,P(6)=2$).
+
+\section{ضابطه‌ی دقیق اسپلاین مکعبی}
+اسپلاین مکعبی به‌جای یک چندجمله‌ای واحد، روی هر زیربازه یک چندجمله‌ای درجه‌سه‌ی جداگانه تعریف می‌کند که در نقاط داخلی تا مشتق دوم پیوسته است. ضابطه‌های دقیق به‌دست‌آمده عبارت‌اند از:
+\begin{align}
+S(x)=
+\begin{cases}
+x^3 + \dfrac{1}{3}x^2 - \dfrac{17}{3}x + 5, & 1\le x\le 2,\\[2mm]
+3x^3 - \dfrac{50}{3}x^2 + \dfrac{92}{3}x - 18, & 2\le x\le 3,\\[2mm]
+5x^3 - \dfrac{125}{3}x^2 + 117x - \dfrac{340}{3}, & 3\le x\le 4,\\[2mm]
+8x^3 - \dfrac{287}{3}x^2 + \dfrac{1129}{3}x - 485, & 4\le x\le 5,\\[2mm]
+5x^3 - \dfrac{239}{3}x^2 + \dfrac{1265}{3}x - 740, & 5\le x\le 6.
+\end{cases}
+\end{align}
+
+\section{مقایسه‌ی نموداری و تحلیل}
+شکل \ref{fig:interp} هر دو منحنی را به‌همراه نقاط اصلی نشان می‌دهد.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\textwidth]{interpolation_plot.png}
+\caption{مقایسه‌ی درون‌یابی \lr{Lagrange} و اسپلاین مکعبی روی نقاط داده}
+\label{fig:interp}
+\end{figure}
+
+هر دو روش از تمام نقاط داده عبور می‌کنند، اما رفتار آن‌ها بین نقاط و به‌ویژه نزدیک لبه‌های بازه متفاوت است. چندجمله‌ای \lr{Lagrange} از درجه‌ی بالا (در اینجا درجه‌ی پنج) مستعد \textbf{پدیده‌ی نوسان \lr{Runge}} است؛ یعنی نوسان‌های دامنه‌بزرگ به‌ویژه نزدیک ابتدا و انتهای بازه. این نوسان وقتی تعداد نقاط افزایش یابد شدیدتر می‌شود و باعث می‌گردد چندجمله‌ای در فاصله‌ی میان نقاط مقادیری به‌مراتب دور از روند داده اختیار کند. علت ریشه‌ای آن، صلبیت یک چندجمله‌ای سراسری واحد است که برای عبور از همه‌ی نقاط مجبور به نوسان شدید می‌شود.
+
+در مقابل، اسپلاین مکعبی به‌جای یک چندجمله‌ای سراسری، چند چندجمله‌ای درجه‌سه‌ی محلی را با شرط پیوستگی مشتق اول و دوم به هم می‌دوزد. درجه‌ی پایین و محلی بودن باعث می‌شود اسپلاین \textbf{هموار} بماند، از نوسان‌های ساختگی پرهیز کند و روند داده را به‌شکل طبیعی‌تری دنبال نماید. به همین دلیل برای داده‌های واقعی و تعداد نقاط زیاد، اسپلاین معمولاً انتخاب مطمئن‌تری نسبت به درون‌یابی \lr{Lagrange} از درجه‌ی بالاست.

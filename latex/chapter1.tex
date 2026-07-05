@@ -1,0 +1,53 @@
+\chapter{مقدمه}\label{ch:intro}
+
+\section{بیان مسئله}
+در دنیای وب، میلیاردها صفحه‌ی اینترنتی وجود دارد که با لینک‌های یک‌طرفه به یکدیگر متصل‌اند.
+موتورهای جستجو برای رتبه‌بندی این صفحات نیاز به معیاری اهمیت‌سنج دارند.
+الگوریتم پیج‌رنک\LTRfootnote{PageRank}،
+که توسط لری پیج\LTRfootnote{Larry Page} و سرگئی برین\LTRfootnote{Sergey Brin}
+در سال ۱۹۹۸ معرفی شد \cite{page1999pagerank}، اهمیت هر صفحه را بر اساس تعداد و کیفیت
+لینک‌های ورودی آن اندازه می‌گیرد.
+این الگوریتم، پایه‌ی ریاضی موتور جستجوی گوگل را تشکیل می‌دهد و از نظریه‌ی زنجیره‌های مارکوف\LTRfootnote{Markov Chains}
+بهره می‌برد.
+
+\section{ساختار گزارش}
+
+\subsection{نقشه‌ی فصل‌ها}
+شکل \ref{fig:structure} ارتباط میان فصل‌های مختلف این گزارش را نمایش می‌دهد.
+با کلیک روی هر گره به فصل مربوطه منتقل خواهید شد.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.6cm and 2.2cm,
+  box/.style={rectangle, draw, rounded corners=4pt,
+              minimum width=3.2cm, minimum height=0.9cm,
+              text centered, font=\small\bfseries,
+              fill=blue!10},
+  arr/.style={-Stealth, thick, blue!70}
+]
+  \node[box] (ch1) {\hyperlink{chapter.1}{\RL{فصل اول: مقدمه}}};
+  \node[box, below=of ch1] (ch2) {\hyperlink{chapter.2}{\RL{فصل دوم: مبانی ریاضی}}};
+  \node[box, below=of ch2] (ch3) {\hyperlink{chapter.3}{\RL{فصل سوم: الگوریتم}}};
+  \node[box, below left=of ch3, xshift=-0.5cm] (ch4) {\hyperlink{chapter.4}{\RL{فصل چهارم: نتایج}}};
+  \node[box, below right=of ch3, xshift=0.5cm] (ch5) {\hyperlink{chapter.5}{\RL{فصل پنجم: نتیجه‌گیری}}};
+
+  \draw[arr] (ch1) -- (ch2);
+  \draw[arr] (ch2) -- (ch3);
+  \draw[arr] (ch3) -- (ch4);
+  \draw[arr] (ch3) -- (ch5);
+  \draw[arr] (ch4) -- (ch5);
+\end{tikzpicture}
+\caption{نقشه‌ی ارتباط میان فصل‌های گزارش}
+\label{fig:structure}
+\end{figure}
+
+در فصل دوم مبانی ریاضی شامل نظریه‌ی گراف و زنجیره‌های مارکوف ارائه می‌شود.
+فصل سوم الگوریتم پیج‌رنک و شبه‌کد تکرار توانی را تشریح می‌کند.
+فصل چهارم نتایج آزمایشی را گزارش می‌دهد و فصل پنجم به نتیجه‌گیری اختصاص دارد.
+
+\section{پیشینه‌ی تحقیق}
+پیش از پیج‌رنک، موتورهای جستجو عمدتاً از روش‌های مبتنی بر محتوا مانند تراکم کلمات کلیدی\LTRfootnote{keyword density}
+استفاده می‌کردند.
+لنگویل و مایر \cite{langville2004deeper} نشان دادند که رویکرد گراف‌محور پیج‌رنک نسبت به روش‌های محتوامحور
+برتری قابل‌توجهی در کیفیت رتبه‌بندی دارد.

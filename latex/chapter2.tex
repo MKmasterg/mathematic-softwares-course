@@ -1,0 +1,83 @@
+\chapter{مبانی ریاضی}\label{ch:math}
+
+\section{گراف پیوندی وب}
+یک شبکه‌ی وب را می‌توان با گراف جهت‌دار $G = (V, E)$ مدل کرد که در آن
+$V$ مجموعه‌ی رأس‌ها (صفحات) و $E$ مجموعه‌ی یال‌های جهت‌دار (لینک‌ها) است.
+برای هر گره‌ی $i \in V$، درجه‌ی خروجی\LTRfootnote{out-degree} آن را با $d_i$ نمایش می‌دهیم.
+
+\section{ماتریس انتقال}
+
+\subsection{ساخت ماتریس استوکستیک}
+برای گره‌ی $i$ با درجه‌ی خروجی $d_i > 0$، احتمال انتقال به گره‌ی $j$
+برابر است با:
+
+\begin{equation}\label{eq:transition}
+H_{ij} =
+\begin{cases}
+\dfrac{1}{d_i} & \text{اگر } (i,j) \in E \\[6pt]
+0              & \text{در غیر این‌صورت}.
+\end{cases}
+\end{equation}
+
+رابطه‌ی \eqref{eq:transition} ماتریس پایه‌ی فرآیند مارکوف را تعریف می‌کند.
+گره‌هایی که درجه‌ی خروجی صفر دارند، گره‌های بن‌بست\LTRfootnote{dangling nodes} نامیده می‌شوند
+و به روش خاصی مدیریت می‌شوند.
+
+\section{بردار پیج‌رنک}
+
+\subsection{معادله‌ی پیج‌رنک}
+با معرفی ضریب میرایی\LTRfootnote{damping factor} $\alpha \in (0,1)$،
+ماتریس گوگل\LTRfootnote{Google Matrix} به‌صورت زیر تعریف می‌شود:
+
+\begin{align}\label{eq:google-matrix}
+G   &= \alpha \, S + (1-\alpha)\, \mathbf{e}\,\mathbf{v}^T \notag \\
+    &= \alpha \Bigl( H + \mathbf{a}\,\mathbf{v}^T \Bigr)
+       + (1-\alpha)\, \mathbf{e}\,\mathbf{v}^T \notag \\
+    &= \alpha\, H
+       + \bigl(\alpha\,\mathbf{a} + (1-\alpha)\,\mathbf{e}\bigr)\,\mathbf{v}^T,
+\end{align}
+
+که در آن $\mathbf{e}$ بردار یک‌ها، $\mathbf{v}$ بردار شخصی‌سازی\LTRfootnote{personalization vector}
+و $\mathbf{a}$ بردار گره‌های بن‌بست است.
+بردار پیج‌رنک\LTRfootnote{PageRank} $\boldsymbol{\pi}$ بردار ویژه‌ی چپ متناظر با مقدار ویژه‌ی یک
+ماتریس $G$ است، یعنی:
+
+\begin{equation}\label{eq:eigenvector}
+\boldsymbol{\pi}^T G = \boldsymbol{\pi}^T, \qquad
+\boldsymbol{\pi} \geq \mathbf{0}, \qquad
+\|\boldsymbol{\pi}\|_1 = 1.
+\end{equation}
+
+همان‌طور که در رابطه‌ی \eqref{eq:eigenvector} مشاهده می‌شود، $\boldsymbol{\pi}$
+توزیع پایاست که از ماتریس گوگل \eqref{eq:google-matrix} محاسبه می‌گردد.
+قضیه‌ی پرون-فروبنیوس\LTRfootnote{Perron-Frobenius theorem} تضمین می‌کند که این بردار یکتا و مثبت است.
+
+\section{جدول مقایسه‌ی روش‌های محاسبه‌ی پیج‌رنک}
+
+\subsection{ویژگی‌های روش‌ها}
+جدول \ref{tab:methods} روش‌های مختلف محاسبه‌ی پیج‌رنک را از جنبه‌های گوناگون مقایسه می‌کند.
+
+{
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{table}[H]
+\centering
+\caption{مقایسه‌ی روش‌های محاسبه‌ی پیج‌رنک}
+\label{tab:methods}
+\begin{tabular}{|c!{\color{blue}\vrule width 1.5pt}c|c|c|}
+\toprule
+\rowcolor{white}
+\textbf{روش} & \textbf{پیچیدگی زمانی} & \textbf{همگرایی} & \textbf{دقت} \\
+\midrule
+\rowcolor{tableblue}
+تکرار توانی & $O(n \cdot \mathrm{iter})$ & خطی & متوسط \\
+\rowcolor{white}
+حل مستقیم & $O(n^3)$ & فوری & بالا \\
+\rowcolor{tableblue}
+روش لوسن\LTRfootnote{Lawson} & $O(n^2)$ & مربعی & بالا \\
+\rowcolor{white}
+چند‌شبکه‌ای\LTRfootnote{Multigrid} & $O(n \log n)$ & سریع & متوسط \\
+\bottomrule
+\end{tabular}
+\end{table}
+}

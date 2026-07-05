@@ -1,0 +1,36 @@
+%%% !TEX TS-program = XeLaTeX
+\documentclass[oneside,bsc,12pt]{AUTthesis}
+
+\input{commands}
+
+\begin{document}
+\baselineskip=.75cm
+\linespread{1.75}
+\input{fa_title}
+% \input{taid}
+% \input{Chant}
+% \input{acknowledgement}
+\pagenumbering{alph}
+\input{TOC-TOF-LOT}
+% \input{list-of-symbols}
+
+\pagenumbering{arabic}
+\pagestyle{style1}
+\include{chapter1}
+\include{chapter2}
+\include{chapter3}
+\include{chapter4}
+\include{chapter5}
+
+\chapterfont{\vspace*{-2em}\centering\LARGE}
+\appendix
+\bibliographystyle{plain-fa}
+\bibliography{references}
+% \include{appendix1}
+% \include{dicfa2en}
+% \include{dicen2fa}
+% \pagestyle{style7}
+% \printindex
+% \include{en-abstract}
+% \input{en_title}
+\end{document}

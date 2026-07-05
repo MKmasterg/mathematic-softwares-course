@@ -1,0 +1,68 @@
+\chapter{الگوریتم پیج‌رنک}\label{ch:algorithm}
+
+\section{روش تکرار توانی}
+روش استاندارد برای محاسبه‌ی بردار پیج‌رنک\LTRfootnote{PageRank}، روش تکرار توانی\LTRfootnote{Power Iteration}
+است که در الگوریتم \ref{alg:pagerank} آمده است.
+این روش از سادگی پیاده‌سازی و مناسب بودن برای گراف‌های بزرگ و پراکنده\LTRfootnote{sparse} برخوردار است.
+
+\begin{algorithm}[H]
+\caption{تکرار توانی برای محاسبه‌ی پیج‌رنک}\label{alg:pagerank}
+\begin{algorithmic}[1]
+\Require گراف جهت‌دار $G=(V,E)$، ضریب میرایی $\alpha$، آستانه‌ی همگرایی $\varepsilon$
+\Ensure بردار پیج‌رنک $\boldsymbol{\pi}$
+\State $n \leftarrow |V|$
+\State $\boldsymbol{\pi}^{(0)} \leftarrow \dfrac{1}{n}\,\mathbf{e}$
+    \Comment{مقداردهی اولیه‌ی یکنواخت}
+\State $k \leftarrow 0$
+\Repeat
+    \State $k \leftarrow k + 1$
+    \State $\boldsymbol{\pi}^{(k)} \leftarrow \alpha\, G^T \boldsymbol{\pi}^{(k-1)}
+           + (1-\alpha)\, \mathbf{v}$
+    \State $\delta \leftarrow \|\boldsymbol{\pi}^{(k)} - \boldsymbol{\pi}^{(k-1)}\|_1$
+\Until{$\delta < \varepsilon$}
+\State \Return $\boldsymbol{\pi}^{(k)}$
+\end{algorithmic}
+\end{algorithm}
+
+\section{تحلیل همگرایی}
+الگوریتم \ref{alg:pagerank} با نرخ $\alpha$ همگرا می‌شود، یعنی پس از $k$ تکرار
+خطا کمتر از $\alpha^k$ است \cite{langville2004deeper}.
+مقدار متداول $\alpha = 0.85$ است که تعادل مناسبی بین سرعت همگرایی و کیفیت رتبه‌بندی ایجاد می‌کند.
+در عمل، این الگوریتم معمولاً در کمتر از ۱۰۰ تکرار همگرا می‌شود.
+
+\section{فلوچارت الگوریتم}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  startstop/.style={rectangle, rounded corners=10pt, draw, fill=green!20,
+                    minimum width=3.2cm, minimum height=0.8cm, text centered,
+                    font=\small\bfseries},
+  process/.style={rectangle, draw, fill=blue!10,
+                  minimum width=3.5cm, minimum height=0.8cm, text centered,
+                  font=\small},
+  decision/.style={diamond, draw, fill=orange!20, aspect=2.2,
+                   minimum width=3cm, minimum height=0.8cm, text centered,
+                   inner sep=1pt, font=\small},
+  arr/.style={-Stealth, thick},
+  node distance=1.3cm
+]
+  \node[startstop] (start)  {شروع};
+  \node[process,  below=of start]  (init)  {مقداردهی $\boldsymbol{\pi}^{(0)} \leftarrow \frac{1}{n}\mathbf{e}$};
+  \node[process,  below=of init]   (iter)  {محاسبه‌ی $\boldsymbol{\pi}^{(k)}$};
+  \node[process,  below=of iter]   (delta) {محاسبه‌ی $\delta = \|\boldsymbol{\pi}^{(k)} - \boldsymbol{\pi}^{(k-1)}\|_1$};
+  \node[decision, below=of delta]  (conv)  {$\delta < \varepsilon$؟};
+  \node[process, right=2.8cm of conv] (inc) {$k \leftarrow k+1$};
+  \node[startstop, below=1.5cm of conv] (end) {خروجی $\boldsymbol{\pi}^{(k)}$};
+
+  \draw[arr] (start) -- (init);
+  \draw[arr] (init)  -- (iter);
+  \draw[arr] (iter)  -- (delta);
+  \draw[arr] (delta) -- (conv);
+  \draw[arr] (conv)  -- node[right, font=\small]{بله} (end);
+  \draw[arr] (conv)  -- node[above, font=\small]{خیر} (inc);
+  \draw[arr] (inc)   |- (iter);
+\end{tikzpicture}
+\caption{فلوچارت الگوریتم تکرار توانی پیج‌رنک}
+\label{fig:flowchart}
+\end{figure}

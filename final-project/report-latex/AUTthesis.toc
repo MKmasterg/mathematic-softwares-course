@@ -1,0 +1,25 @@
+\edef \SavedTocDepth {\the \value {tocdepth}}
+\setcounter {tocdepth}{-10}
+\contentsline {chapter}{فهرست تصاویر}{ج}{section*.1}%
+\contentsline {chapter}{فهرست جداول}{د}{section*.2}%
+\par عنوان\hfill صفحه \par 
+\setcounter {tocdepth}{\SavedTocDepth }
+\contentsline {chapter}{\numberline {1}مقدمه و معرفی پروژه}{1}{chapter.1}%
+\contentsline {section}{\numberline {1-1}اهداف سه آزمایش}{2}{section.1.1}%
+\contentsline {section}{\numberline {1-2}ساختار گزارش}{2}{section.1.2}%
+\contentsline {chapter}{\numberline {2}درون‌یابی: \lr {Lagrange} و اسپلاین مکعبی}{3}{chapter.2}%
+\contentsline {section}{\numberline {2-1}روش پیاده‌سازی}{4}{section.2.1}%
+\contentsline {section}{\numberline {2-2}ضابطه‌ی دقیق چندجمله‌ای \lr {Lagrange}}{5}{section.2.2}%
+\contentsline {section}{\numberline {2-3}ضابطه‌ی دقیق اسپلاین مکعبی}{5}{section.2.3}%
+\contentsline {section}{\numberline {2-4}مقایسه‌ی نموداری و تحلیل}{5}{section.2.4}%
+\contentsline {chapter}{\numberline {3}خودکارسازی و تحلیل کارایی الگوریتم‌ها}{7}{chapter.3}%
+\contentsline {section}{\numberline {3-1}خواندن پویای داده (بخش الف)}{8}{section.3.1}%
+\contentsline {section}{\numberline {3-2}افزودن خودکار داده‌ی جدید (بخش ب)}{10}{section.3.2}%
+\contentsline {section}{\numberline {3-3}محاسبه‌ی آماری: میانگین الگوریتم دوم (بخش ج)}{12}{section.3.3}%
+\contentsline {section}{\numberline {3-4}تحلیل کارایی الگوریتم‌ها}{12}{section.3.4}%
+\contentsline {chapter}{\numberline {4}انتگرال‌گیری عددی}{14}{chapter.4}%
+\contentsline {section}{\numberline {4-1}روش پیاده‌سازی}{15}{section.4.1}%
+\contentsline {section}{\numberline {4-2}نتایج و مقایسه}{15}{section.4.2}%
+\contentsline {section}{\numberline {4-3}تحلیل: برتری کوادراتور گاوسی بر فرمول‌های نیوتن-کاتس}{16}{section.4.3}%
+\contentsline {chapter}{\numberline {5}نتیجه‌گیری}{17}{chapter.5}%
+\contentsfinish 
