@@ -22,4 +22,5 @@
 \contentsline {section}{\numberline {4-2}نتایج و مقایسه}{15}{section.4.2}%
 \contentsline {section}{\numberline {4-3}تحلیل: برتری کوادراتور گاوسی بر فرمول‌های نیوتن-کاتس}{16}{section.4.3}%
 \contentsline {chapter}{\numberline {5}نتیجه‌گیری}{17}{chapter.5}%
+\contentsline {chapter}{پیوست: لینک گیت‌هاب}{19}{chapter*.3}%
 \contentsfinish 
